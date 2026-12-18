@@ -8,219 +8,243 @@
 			name="description"
 			content="Portfolio for Riley Boughner, a University of Cincinnati Computer Science student focused on DevSecOps, cloud infrastructure, software engineering, and Kubernetes automation."
 		/>
-		<meta name="theme-color" content="#0a0d0b" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="Riley Boughner | DevSecOps & Software Engineering Portfolio" />
+		<meta
+			property="og:description"
+			content="Portfolio for Riley Boughner, a University of Cincinnati Computer Science student focused on DevSecOps, cloud infrastructure, software engineering, and Kubernetes automation."
+		/>
+		<meta name="theme-color" content="#0a0a0a" />
+		<meta name="color-scheme" content="dark" />
 		<link
 			rel="icon"
-			href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%230a0d0b'/%3E%3Ctext x='50' y='68' font-family='monospace' font-weight='700' font-size='56' fill='%23ffb400' text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E"
-		/>
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link
-			href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap"
-			rel="stylesheet"
+			href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230a0a0a'/%3E%3Ctext x='50' y='70' font-family='system-ui,-apple-system,Segoe UI,Arial,sans-serif' font-weight='600' font-size='60' fill='%23fafafa' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E"
 		/>
 		<link rel="stylesheet" href="styles.css" />
 	</head>
 	<body>
-		<div class="scanlines" aria-hidden="true"></div>
+		<a class="skip-link" href="#main">Skip to content</a>
 
-		<header class="site-header" id="home">
-			<nav class="nav">
-				<div class="nav-inner container">
-					<a href="#home" class="brand">
-						<span class="brand-dot"></span><span class="brand-dot"></span><span class="brand-dot"></span>
-						<span class="brand-title">riley@boughner:~ — portfolio</span>
-					</a>
-					<button class="mobile-menu-toggle" aria-label="Toggle navigation" aria-expanded="false">[ menu ]</button>
-					<ul class="nav-links">
-						<li><a href="#home" class="active">cd #home</a></li>
-						<li><a href="#about">cd #about</a></li>
-						<li><a href="#experience">cd #experience</a></li>
-						<li><a href="#projects">cd #projects</a></li>
-						<li><a href="#tech">cd #toolkit</a></li>
-						<li><a href="#contact">cd #contact</a></li>
-					</ul>
-				</div>
+		<header class="site-header">
+			<nav class="nav container" aria-label="Primary">
+				<a href="#home" class="brand">Riley Boughner</a>
+				<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+				<ul class="nav-menu" id="nav-menu">
+					<li><a href="#about">About</a></li>
+					<li><a href="#experience">Experience</a></li>
+					<li><a href="#projects">Projects</a></li>
+					<li><a href="#tech">Toolkit</a></li>
+					<li><a href="#contact">Contact</a></li>
+					<li>
+						<a href="assets/CS_ResumeTemplate_2023.pdf" class="nav-resume" target="_blank" rel="noreferrer"
+							>Resume<span class="sr-only"> (opens in a new tab)</span></a
+						>
+					</li>
+				</ul>
 			</nav>
-
-			<section class="hero container reveal">
-				<p class="line"><span class="prompt">guest@rileyboughner</span><span class="path">:~$</span> <span class="cmd">whoami</span></p>
-				<p class="out">Riley Boughner — DevSecOps &amp; Software Engineer</p>
-
-				<p class="line"><span class="prompt">guest@rileyboughner</span><span class="path">:~$</span> <span class="cmd">cat mission.txt</span></p>
-				<h1 class="ascii">I build secure,<br />reliable systems.</h1>
-				<p class="out hero-sub">
-					I'm Riley — a Computer Science student at the University of Cincinnati building secure delivery pipelines, cloud infrastructure, production web applications, and Kubernetes automation.
-				</p>
-
-				<p class="line"><span class="prompt">guest@rileyboughner</span><span class="path">:~$</span> <span class="cmd">./run.sh --action</span></p>
-				<div class="hero-actions">
-					<a href="#experience" class="btn btn-primary">$ view-experience</a>
-					<a href="assets/CS_ResumeTemplate_2023.pdf" class="btn btn-secondary" target="_blank" rel="noreferrer">$ curl -O resume.pdf</a>
-				</div>
-
-				<p class="status-line"><span class="status-dot" aria-hidden="true"></span><span>[ status ] currently: <span id="statusText">shipping secure CI/CD pipelines</span></span></p>
-				<p class="line"><span class="prompt">guest@rileyboughner</span><span class="path">:~$</span> <span class="cursor" aria-hidden="true"></span></p>
-			</section>
 		</header>
 
-		<main>
-			<section id="about" class="section reveal">
+		<main id="main" tabindex="-1">
+			<section id="home" class="hero" aria-label="Introduction">
 				<div class="container">
-					<p class="section-label"><span class="prompt">guest@rileyboughner</span><span class="path">:~$</span> cat about.txt</p>
+					<p class="eyebrow">Riley Boughner &mdash; DevSecOps &amp; Software Engineer</p>
+					<h1 class="hero-title">I build secure, reliable systems.</h1>
+					<p class="hero-sub">
+						I&rsquo;m Riley, a Computer Science student at the University of Cincinnati building secure delivery pipelines, cloud infrastructure, production web applications, and Kubernetes automation.
+					</p>
+					<div class="hero-actions">
+						<a href="#experience" class="btn btn-primary">View experience</a>
+						<a href="assets/CS_ResumeTemplate_2023.pdf" class="btn btn-secondary" target="_blank" rel="noreferrer"
+							>Resume<span class="sr-only"> (opens in a new tab)</span></a
+						>
+					</div>
+					<p class="hero-meta">
+						<span>Available for full-time work beginning May 2027</span>
+						<span class="hero-meta-sep" aria-hidden="true">/</span>
+						<span>Cincinnati, OH</span>
+					</p>
+				</div>
+			</section>
+
+			<section id="about" class="section">
+				<div class="container section-grid reveal">
+					<p class="section-label">About</p>
 					<div class="about-layout">
 						<div class="about-copy">
-							<h2>Security-minded engineer focused on reliable platforms and developer velocity.</h2>
-							<p class="out">I&rsquo;m pursuing a Bachelor of Science in Computer Science at the University of Cincinnati and am available for full-time work beginning May 2027.</p>
-							<p class="out">My recent work spans Azure DevOps pipeline standardization, Terraform-based cloud provisioning, Azure Functions automation, PLM system enhancement, PHP web development, MySQL optimization, and hands-on Kubernetes operations.</p>
+							<h2 class="statement">Security-minded engineer focused on reliable platforms and developer velocity.</h2>
+							<p>I&rsquo;m pursuing a Bachelor of Science in Computer Science at the University of Cincinnati and am available for full-time work beginning May 2027.</p>
+							<p>My recent work spans Azure DevOps pipeline standardization, Terraform-based cloud provisioning, Azure Functions automation, PLM system enhancement, PHP web development, MySQL optimization, and hands-on Kubernetes operations.</p>
 						</div>
-						<div class="profile-card">
-							<span class="profile-tag"><span class="status-dot" aria-hidden="true"></span>OPEN_TO_WORK</span>
-							<img class="profile-avatar" src="https://avatars.githubusercontent.com/u/66699507?v=4&amp;size=460" alt="Riley Boughner GitHub avatar" />
-							<pre class="profile-json"><span class="k">"name"</span>: <span class="v">"Riley Boughner"</span>,
-<span class="k">"location"</span>: <span class="v">"Cincinnati, OH"</span>,
-<span class="k">"email"</span>: <span class="v">"Mail@RileyBoughner.dev"</span>,
-<span class="k">"phone"</span>: <span class="v">"614-800-0414"</span></pre>
-						</div>
-					</div>
-				</div>
-
-				<div class="marquee container-bleed" aria-hidden="true">
-					<div class="marquee-track">
-						<span>DevSecOps Engineering</span><span class="sep">&gt;&gt;</span>
-						<span>Azure DevOps Pipelines</span><span class="sep">&gt;&gt;</span>
-						<span>Terraform Infrastructure</span><span class="sep">&gt;&gt;</span>
-						<span>Kubernetes &amp; GitOps</span><span class="sep">&gt;&gt;</span>
-						<span>PHP Web Development</span><span class="sep">&gt;&gt;</span>
-						<span>MySQL Optimization</span><span class="sep">&gt;&gt;</span>
-						<span>Technical Documentation</span><span class="sep">&gt;&gt;</span>
-						<span>IT Troubleshooting</span><span class="sep">&gt;&gt;</span>
-						<span>DevSecOps Engineering</span><span class="sep">&gt;&gt;</span>
-						<span>Azure DevOps Pipelines</span><span class="sep">&gt;&gt;</span>
-						<span>Terraform Infrastructure</span><span class="sep">&gt;&gt;</span>
-						<span>Kubernetes &amp; GitOps</span><span class="sep">&gt;&gt;</span>
-						<span>PHP Web Development</span><span class="sep">&gt;&gt;</span>
-						<span>MySQL Optimization</span><span class="sep">&gt;&gt;</span>
-						<span>Technical Documentation</span><span class="sep">&gt;&gt;</span>
-						<span>IT Troubleshooting</span><span class="sep">&gt;&gt;</span>
+						<aside class="profile" aria-label="Profile">
+							<img
+								class="profile-avatar"
+								src="https://avatars.githubusercontent.com/u/66699507?v=4&amp;size=460"
+								alt="Riley Boughner"
+								width="460"
+								height="460"
+								loading="lazy"
+								decoding="async"
+							/>
+							<dl class="profile-facts">
+								<div><dt>Location</dt><dd>Cincinnati, OH</dd></div>
+								<div><dt>Available</dt><dd>May 2027</dd></div>
+								<div><dt>Email</dt><dd><a href="mailto:Mail@RileyBoughner.dev">Mail@RileyBoughner.dev</a></dd></div>
+								<div><dt>Phone</dt><dd><a href="tel:+16148000414">614-800-0414</a></dd></div>
+							</dl>
+						</aside>
 					</div>
 				</div>
 			</section>
 
-			<section id="experience" class="section reveal">
-				<div class="container">
-					<p class="section-label"><span class="prompt">guest@rileyboughner</span><span class="path">:~$</span> ls -la experience/</p>
-					<div class="listing">
-						<article class="listing-item">
-							<div class="listing-head">
-								<span class="perm">drwxr-xr-x</span>
-								<span class="dirname">marathon-petroleum/</span>
-								<span class="daterange">May 2026 &ndash; Aug 2026</span>
-							</div>
-							<div class="listing-body">
+			<section id="experience" class="section">
+				<div class="container section-grid reveal">
+					<h2 class="section-label">Experience</h2>
+					<ol class="entries">
+						<li class="entry">
+							<p class="entry-meta"><time datetime="2026-05">May 2026</time> &ndash; <time datetime="2026-08">Aug 2026</time></p>
+							<div class="entry-body">
 								<h3>DevSecOps Engineer</h3>
-								<p class="out">Designed standardized Azure DevOps CI/CD pipelines, integrated automated security checks, built modular Terraform infrastructure, automated service integrations with Azure Functions, and optimized Azure SQL databases.</p>
+								<p class="entry-org">Marathon Petroleum</p>
+								<p>Designed standardized Azure DevOps CI/CD pipelines, integrated automated security checks, built modular Terraform infrastructure, automated service integrations with Azure Functions, and optimized Azure SQL databases.</p>
 							</div>
-						</article>
-						<article class="listing-item">
-							<div class="listing-head">
-								<span class="perm">drwxr-xr-x</span>
-								<span class="dirname">saratech/</span>
-								<span class="daterange">Jan 2026 &ndash; May 2026</span>
-							</div>
-							<div class="listing-body">
+						</li>
+						<li class="entry">
+							<p class="entry-meta"><time datetime="2026-01">Jan 2026</time> &ndash; <time datetime="2026-05">May 2026</time></p>
+							<div class="entry-body">
 								<h3>Application Engineer</h3>
-								<p class="out">Documented workflows and configurations, gathered cross-functional requirements, configured Siemens Teamcenter PLM solutions, and validated deployments through testing and debugging.</p>
+								<p class="entry-org">Saratech</p>
+								<p>Documented workflows and configurations, gathered cross-functional requirements, configured Siemens Teamcenter PLM solutions, and validated deployments through testing and debugging.</p>
 							</div>
-						</article>
-						<article class="listing-item">
-							<div class="listing-head">
-								<span class="perm">drwxr-xr-x</span>
-								<span class="dirname">superflosystems/</span>
-								<span class="daterange">Aug 2024 &ndash; Oct 2025</span>
-							</div>
-							<div class="listing-body">
+						</li>
+						<li class="entry">
+							<p class="entry-meta"><time datetime="2024-08">Aug 2024</time> &ndash; <time datetime="2025-10">Oct 2025</time></p>
+							<div class="entry-body">
 								<h3>Software Engineer</h3>
-								<p class="out">Developed and maintained PHP-based websites, established coding standards, delivered features and bug fixes, optimized complex MySQL queries, and strengthened application security practices.</p>
+								<p class="entry-org">SuperFloSystems</p>
+								<p>Developed and maintained PHP-based websites, established coding standards, delivered features and bug fixes, optimized complex MySQL queries, and strengthened application security practices.</p>
 							</div>
-						</article>
-						<article class="listing-item">
-							<div class="listing-head">
-								<span class="perm">drwxr-xr-x</span>
-								<span class="dirname">carestar/</span>
-								<span class="daterange">Jan 2024 &ndash; Aug 2024</span>
-							</div>
-							<div class="listing-body">
+						</li>
+						<li class="entry">
+							<p class="entry-meta"><time datetime="2024-01">Jan 2024</time> &ndash; <time datetime="2024-08">Aug 2024</time></p>
+							<div class="entry-body">
 								<h3>IT Technician</h3>
-								<p class="out">Resolved software, hardware, networking, and system administration tickets across Windows, Linux, and mobile platforms while performing QA checks and root-cause analysis.</p>
+								<p class="entry-org">CareStar</p>
+								<p>Resolved software, hardware, networking, and system administration tickets across Windows, Linux, and mobile platforms while performing QA checks and root-cause analysis.</p>
 							</div>
-						</article>
-					</div>
+						</li>
+					</ol>
 				</div>
 			</section>
 
-			<section id="projects" class="section reveal">
-				<div class="container">
-					<p class="section-label"><span class="prompt">guest@rileyboughner</span><span class="path">:~$</span> git log --oneline --stat projects/</p>
-					<div class="commit-list">
-						<article class="commit">
-							<div class="commit-head"><span class="hash">a1c4f2e</span><span class="commit-msg">Kubernetes Homelab</span></div>
-							<p class="out">Built and maintained a self-hosted Kubernetes cluster for production-like containerized workloads, GitOps delivery, Helm-based releases, NGINX ingress, Terraform-provisioned VMs, and Prometheus/Grafana monitoring.</p>
-							<div class="tag-list"><span>#kubernetes</span><span>#terraform</span><span>#fluxcd</span><span>#helm</span></div>
-						</article>
-						<article class="commit">
-							<div class="commit-head"><span class="hash">7d3b9a1</span><span class="commit-msg">Secure Azure DevOps Delivery</span></div>
-							<p class="out">Standardized reusable CI/CD pipelines and integrated security gates to help developers find vulnerabilities earlier while improving deployment consistency and release speed.</p>
-							<div class="tag-list"><span>#azure-devops</span><span>#security</span><span>#gitops</span></div>
-						</article>
-						<article class="commit">
-							<div class="commit-head"><span class="hash">f082c6b</span><span class="commit-msg">Cloud Automation with Azure Functions</span></div>
-							<p class="out">Developed backend automation and service integrations that reduced manual operational overhead and simplified developer workflows.</p>
-							<div class="tag-list"><span>#azure-functions</span><span>#terraform</span><span>#azure-sql</span></div>
-						</article>
-					</div>
+			<section id="projects" class="section">
+				<div class="container section-grid reveal">
+					<h2 class="section-label">Projects</h2>
+					<ul class="projects">
+						<li class="project">
+							<h3>Kubernetes Homelab</h3>
+							<p>Built and maintained a self-hosted Kubernetes cluster for production-like containerized workloads, GitOps delivery, Helm-based releases, NGINX ingress, Terraform-provisioned VMs, and Prometheus/Grafana monitoring.</p>
+							<ul class="tags" aria-label="Technologies">
+								<li>#kubernetes</li><li>#terraform</li><li>#fluxcd</li><li>#helm</li>
+							</ul>
+						</li>
+						<li class="project">
+							<h3>Secure Azure DevOps Delivery</h3>
+							<p>Standardized reusable CI/CD pipelines and integrated security gates to help developers find vulnerabilities earlier while improving deployment consistency and release speed.</p>
+							<ul class="tags" aria-label="Technologies">
+								<li>#azure-devops</li><li>#security</li><li>#gitops</li>
+							</ul>
+						</li>
+						<li class="project">
+							<h3>Cloud Automation with Azure Functions</h3>
+							<p>Developed backend automation and service integrations that reduced manual operational overhead and simplified developer workflows.</p>
+							<ul class="tags" aria-label="Technologies">
+								<li>#azure-functions</li><li>#terraform</li><li>#azure-sql</li>
+							</ul>
+						</li>
+					</ul>
 				</div>
 			</section>
 
-			<section id="tech" class="section reveal">
-				<div class="container">
-					<p class="section-label"><span class="prompt">guest@rileyboughner</span><span class="path">:~$</span> dpkg -l | grep installed</p>
-					<div class="pkg-grid">
-						<span>Python</span><span>Bash</span><span>PowerShell</span><span>C/C++</span><span>JavaScript</span><span>PHP</span><span>Azure</span><span>Terraform</span><span>Kubernetes</span><span>FluxCD</span><span>Azure DevOps Pipelines</span><span>GitOps</span><span>Prometheus</span><span>Grafana</span><span>Git</span><span>Helm</span><span>Linux</span><span>NGINX</span><span>Docker</span><span>MySQL</span>
-					</div>
+			<section id="tech" class="section">
+				<div class="container section-grid reveal">
+					<h2 class="section-label">Toolkit</h2>
+					<ul class="toolkit">
+						<li>Python</li>
+						<li>Bash</li>
+						<li>PowerShell</li>
+						<li>C/C++</li>
+						<li>JavaScript</li>
+						<li>PHP</li>
+						<li>Azure</li>
+						<li>Terraform</li>
+						<li>Kubernetes</li>
+						<li>FluxCD</li>
+						<li>Azure DevOps Pipelines</li>
+						<li>GitOps</li>
+						<li>Prometheus</li>
+						<li>Grafana</li>
+						<li>Git</li>
+						<li>Helm</li>
+						<li>Linux</li>
+						<li>NGINX</li>
+						<li>Docker</li>
+						<li>MySQL</li>
+					</ul>
 				</div>
 			</section>
 
-			<section id="contact" class="section reveal">
-				<div class="container contact-layout">
+			<section id="contact" class="section">
+				<div class="container section-grid reveal">
+					<p class="section-label">Contact</p>
 					<div>
-						<p class="section-label"><span class="prompt">guest@rileyboughner</span><span class="path">:~$</span> mail -s "let's talk"</p>
-						<h2>Let&rsquo;s build something.</h2>
-						<p class="out">I&rsquo;m available for full-time software engineering, DevSecOps, cloud infrastructure, and platform engineering opportunities beginning May 2027.</p>
-						<a class="contact-email" href="mailto:Mail@RileyBoughner.dev">Mail@RileyBoughner.dev</a>
-						<p class="section-label list-label"><span class="prompt">guest@rileyboughner</span><span class="path">:~$</span> ls contacts/</p>
-						<ul class="contact-links">
-							<li><a href="https://RileyBoughner.dev" target="_blank" rel="noreferrer">RileyBoughner.dev</a></li>
-							<li><a href="https://github.com/RileyBoughner" target="_blank" rel="noreferrer">github.com/RileyBoughner</a></li>
-							<li><a href="https://www.linkedin.com/in/riley-boughner-39979b262/" target="_blank" rel="noreferrer">linkedin.com/in/Riley-Boughner</a></li>
+						<h2 class="statement">Let&rsquo;s build something.</h2>
+						<p class="contact-intro">I&rsquo;m available for full-time software engineering, DevSecOps, cloud infrastructure, and platform engineering opportunities beginning May 2027.</p>
+						<ul class="contact-list">
+							<li>
+								<a class="contact-row" href="mailto:Mail@RileyBoughner.dev">
+									<span class="contact-label">Email</span>
+									<span class="contact-value">Mail@RileyBoughner.dev</span>
+									<span class="contact-arrow" aria-hidden="true">&rarr;</span>
+								</a>
+							</li>
+							<li>
+								<a class="contact-row" href="tel:+16148000414">
+									<span class="contact-label">Phone</span>
+									<span class="contact-value">614-800-0414</span>
+									<span class="contact-arrow" aria-hidden="true">&rarr;</span>
+								</a>
+							</li>
+							<li>
+								<a class="contact-row" href="https://github.com/RileyBoughner" target="_blank" rel="noreferrer">
+									<span class="contact-label">GitHub</span>
+									<span class="contact-value">github.com/RileyBoughner<span class="sr-only"> (opens in a new tab)</span></span>
+									<span class="contact-arrow contact-arrow-out" aria-hidden="true">&#8599;</span>
+								</a>
+							</li>
+							<li>
+								<a class="contact-row" href="https://www.linkedin.com/in/riley-boughner-39979b262/" target="_blank" rel="noreferrer">
+									<span class="contact-label">LinkedIn</span>
+									<span class="contact-value">linkedin.com/in/Riley-Boughner<span class="sr-only"> (opens in a new tab)</span></span>
+									<span class="contact-arrow contact-arrow-out" aria-hidden="true">&#8599;</span>
+								</a>
+							</li>
+							<li>
+								<a class="contact-row" href="assets/CS_ResumeTemplate_2023.pdf" target="_blank" rel="noreferrer">
+									<span class="contact-label">Resume</span>
+									<span class="contact-value">Resume (PDF)<span class="sr-only"> (opens in a new tab)</span></span>
+									<span class="contact-arrow contact-arrow-out" aria-hidden="true">&#8599;</span>
+								</a>
+							</li>
 						</ul>
 					</div>
-					<form class="contact-form" id="contactForm">
-						<div class="form-titlebar"><span class="brand-dot"></span><span class="brand-dot"></span><span class="brand-dot"></span><span class="form-title">send_message.sh</span></div>
-						<label>&gt; name<input type="text" placeholder="your name" required /></label>
-						<label>&gt; email<input type="email" placeholder="you@example.com" required /></label>
-						<label>&gt; opportunity_type<input type="text" placeholder="full-time, internship, or project" /></label>
-						<label>&gt; message<textarea rows="4" placeholder="share a brief overview of the opportunity" required></textarea></label>
-						<button type="submit" class="btn btn-primary">$ ./send_message.sh</button>
-						<p class="form-note" id="formNote" role="status"></p>
-					</form>
 				</div>
 			</section>
 		</main>
 
 		<footer class="site-footer">
 			<div class="container footer-content">
-				<p><span class="prompt">guest@rileyboughner</span><span class="path">:~$</span> <span class="out"># Riley Boughner &middot; &copy; <span id="year"></span> &middot; session closed</span> <span class="cursor" aria-hidden="true"></span></p>
+				<p>&copy; <span id="year">2026</span> Riley Boughner</p>
+				<p>Cincinnati, OH</p>
 			</div>
 		</footer>
 

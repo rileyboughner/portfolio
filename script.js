@@ -1,95 +1,81 @@
-// Keep footer year current.
-document.getElementById("year").textContent = new Date().getFullYear();
+// Gate pre-reveal styles on JS so content stays visible if this script never runs.
+document.documentElement.classList.add("js");
 
-const nav = document.querySelector(".nav");
-const navLinks = document.querySelectorAll(".nav-links a");
-const sections = [...document.querySelectorAll("main section[id], header[id]")];
-const menuButton = document.querySelector(".mobile-menu-toggle");
-const menu = document.querySelector(".nav-links");
+const year = document.getElementById("year");
+if (year) year.textContent = String(new Date().getFullYear());
 
-// Make navbar slightly more opaque while scrolling.
-window.addEventListener("scroll", () => {
-	nav.classList.toggle("scrolled", window.scrollY > 24);
-});
+const header = document.querySelector(".site-header");
+const toggle = document.querySelector(".menu-toggle");
+const menu = document.getElementById("nav-menu");
+const navLinks = [...document.querySelectorAll('.nav-menu a[href^="#"]')];
 
-// Mobile menu toggle.
-menuButton.addEventListener("click", () => {
-	const isOpen = menu.classList.toggle("open");
-	menuButton.setAttribute("aria-expanded", String(isOpen));
-});
-
-navLinks.forEach((link) => {
-	link.addEventListener("click", () => {
-		menu.classList.remove("open");
-		menuButton.setAttribute("aria-expanded", "false");
-	});
-});
-
-// Reveal sections smoothly on scroll.
-const revealObserver = new IntersectionObserver(
-	(entries) => {
-		entries.forEach((entry) => {
-			if (entry.isIntersecting) {
-				entry.target.classList.add("visible");
-				revealObserver.unobserve(entry.target);
-			}
-		});
-	},
-	{ threshold: 0.18 },
-);
-
-document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
-
-// Update active nav link based on current section.
-const sectionObserver = new IntersectionObserver(
-	(entries) => {
-		entries.forEach((entry) => {
-			if (entry.isIntersecting) {
-				navLinks.forEach((link) => {
-					const isCurrent = link.getAttribute("href") === `#${entry.target.id}`;
-					link.classList.toggle("active", isCurrent);
-				});
-			}
-		});
-	},
-	{
-		threshold: 0.55,
-		rootMargin: "-20% 0px -30% 0px",
-	},
-);
-
-sections.forEach((section) => sectionObserver.observe(section));
-
-// Rotate the "currently" status line in the hero.
-const statusPhrases = [
-	"shipping secure CI/CD pipelines",
-	"tinkering with my Kubernetes homelab",
-	"open to full-time roles starting May 2027",
-	"learning something new in cloud security",
-];
-const statusText = document.getElementById("statusText");
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-if (statusText && !reduceMotion) {
-	let statusIndex = 0;
-	setInterval(() => {
-		statusIndex = (statusIndex + 1) % statusPhrases.length;
-		statusText.style.opacity = 0;
-		setTimeout(() => {
-			statusText.textContent = statusPhrases[statusIndex];
-			statusText.style.opacity = 1;
-		}, 350);
-	}, 3200);
+// Hairline under the nav once the page scrolls.
+if (header) {
+	const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+	onScroll();
+	window.addEventListener("scroll", onScroll, { passive: true });
 }
 
-// Friendly inline confirmation for the contact form (no backend wired up yet).
-const contactForm = document.getElementById("contactForm");
-const formNote = document.getElementById("formNote");
+// Mobile menu.
+if (toggle && menu) {
+	const setMenu = (open) => {
+		menu.classList.toggle("is-open", open);
+		toggle.setAttribute("aria-expanded", String(open));
+		toggle.textContent = open ? "Close" : "Menu";
+	};
 
-if (contactForm) {
-	contactForm.addEventListener("submit", (event) => {
-		event.preventDefault();
-		formNote.textContent = "> 200 OK — message queued. I'll get back to you soon (email me directly for now).";
-		contactForm.reset();
+	toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
+
+	menu.addEventListener("click", (event) => {
+		if (event.target instanceof Element && event.target.closest("a")) setMenu(false);
 	});
+
+	document.addEventListener("keydown", (event) => {
+		if (event.key === "Escape" && menu.classList.contains("is-open")) {
+			setMenu(false);
+			toggle.focus();
+		}
+	});
+
+	// Reset if the viewport grows past the mobile breakpoint while open.
+	window.matchMedia("(min-width: 761px)").addEventListener("change", (event) => {
+		if (event.matches) setMenu(false);
+	});
+}
+
+const reveals = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+	// Reveal each block once.
+	const revealObserver = new IntersectionObserver(
+		(entries, observer) => {
+			entries.forEach((entry) => {
+				if (!entry.isIntersecting) return;
+				entry.target.classList.add("is-visible");
+				observer.unobserve(entry.target);
+			});
+		},
+		{ rootMargin: "0px 0px -10% 0px" },
+	);
+	reveals.forEach((el) => revealObserver.observe(el));
+
+	// Highlight the nav link for the section crossing the middle of the viewport.
+	const activeObserver = new IntersectionObserver(
+		(entries) => {
+			entries.forEach((entry) => {
+				if (!entry.isIntersecting) return;
+				const hash = `#${entry.target.id}`;
+				navLinks.forEach((link) => {
+					const current = link.getAttribute("href") === hash;
+					link.classList.toggle("is-active", current);
+					if (current) link.setAttribute("aria-current", "true");
+					else link.removeAttribute("aria-current");
+				});
+			});
+		},
+		{ rootMargin: "-45% 0px -50% 0px" },
+	);
+	document.querySelectorAll("main section[id]").forEach((section) => activeObserver.observe(section));
+} else {
+	reveals.forEach((el) => el.classList.add("is-visible"));
 }
